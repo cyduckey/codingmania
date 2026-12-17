@@ -1,7 +1,7 @@
-mod token;
-mod lexer;
-mod compiler;
-
+//mod token;
+//mod lexer;
+//mod compiler;
+/*
 use std::{env, process, fs};
 use crate::lexer::Lexer;
 use crate::compiler::Compiler;
@@ -18,7 +18,7 @@ fn main() {
     let src = fs::read_to_string(file_path).unwrap_or_else(|err| {
         eprintln!("Error reading file '{file_path}': {err}");
         process::exit(1);
-    })
+    });
 
     // 1. Lexing
     let mut lx = Lexer::new(&src);
@@ -28,3 +28,5 @@ fn main() {
     let mut eval = Compiler::new(tokens);
     eval.run();
 }
+
+*/

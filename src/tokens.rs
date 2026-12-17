@@ -1,5 +1,5 @@
 
-#[derive(Debug, Clone, PartialEq, Eq, Encodable)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum WordDef {
     First,  // Loop1
     Then,   // Loop2
@@ -40,16 +40,16 @@ pub enum WordDef {
     EOF,
 }
 
-#[derive(Debug, Clone, Copy)]
-pub(crate) type LoopWords {
+#[derive(Debug, Clone)]
+pub(crate) enum LoopWords {
     First,  // Loop1
     Then,   // Loop2
     Later,  // Loop3
     Lastly, // Loop4
 }
 
-#[derive(Debug, Clone, Copy)]
-pub(crate) type Keywords {
+#[derive(Debug, Clone)]
+pub(crate) enum Keywords {
     Say,
     Wait,
     Postpone,
@@ -58,26 +58,32 @@ pub(crate) type Keywords {
     Stop,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Word {
-    pub kind: WordDef,
-    pub loc: Coordinate,
+    pub(crate) kind: WordDef,
+    pub(crate) loc: Coordinate,
 }
 
-#[derive(Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy, Eq, PartialEq)]
 pub(crate) struct Coordinate {
     pub(crate) ln: usize,
     pub(crate) col: usize,
 }
 
-impl Coordinate {
-    pub fn new() -> Self {
+impl Default for Coordinate {
+    fn default() -> Self {
         Self {
             ln: 1,
             col: 1,
         }
     }
-    fn advance(&mut self, txt: &str) {
+}
+
+impl Coordinate {
+    pub fn new() -> Self {
+        Self::default()
+    }
+    pub fn advance_coord(&mut self, txt: &str) {
         for ch in txt.chars() {
             if ch == '\n' {
                 self.ln += 1;

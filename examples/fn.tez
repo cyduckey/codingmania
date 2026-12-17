@@ -1,5 +1,6 @@
 show(err)
-print("Hello from TeZ world!")
+say("Hello from TeZ world!")
+ask("Your Input: ")
 wait
 copy(aaaaaaa)
 fill(aaaaaaa)

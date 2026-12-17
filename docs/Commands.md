@@ -23,3 +23,20 @@ sudo cp target/release/tez /usr/local/bin/
 ```bash
 tez hello.tez`
 ```
+
+## COMMANDS TO TEST RUST CODE 
+
+# All tests in lexer.rs
+cargo test lexer
+
+# One specific test
+cargo test lexer::parses_simple_token --exact
+
+# Quiet, no capture output
+cargo test lexer -q
+
+# See all test names to copy the exact one you want
+cargo test -- --list | grep lexer
+
+# If your tests are in `tests/lexer.rs` instead (integration test)
+cargo test --test lexer
